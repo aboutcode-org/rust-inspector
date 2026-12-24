@@ -33,3 +33,9 @@ def test_can_collect_rust_packages_from_data():
     ]
     expected = test_env.get_test_loc("binary-with-deps/cargo_dependencies-scancode-packages.json")
     check_json(expected, parsed_packages, regen=REGEN_TEST_FIXTURES)
+
+
+def test_collect_rust_packages_from_data_without_data():
+    # No packages data is found in binaries not built with cargo-auditable.
+    assert list(packages.collect_rust_packages_from_data(None)) == []
+    assert list(packages.collect_rust_packages_from_data({})) == []

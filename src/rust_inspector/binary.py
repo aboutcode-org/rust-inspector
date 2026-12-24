@@ -81,6 +81,10 @@ def get_rust_packages_data(location):
             section_deps = section
             break
 
+    if not section_deps:
+        # Not built with cargo-auditable: there is no packages data.
+        return
+
     decompressed_data = zlib.decompress(section_deps.content)
     packages_data = json.loads(decompressed_data)
 
