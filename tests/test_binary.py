@@ -10,6 +10,8 @@
 
 import json
 import os
+import sys
+from unittest import mock
 
 import lief
 import pytest
@@ -53,6 +55,13 @@ def test_get_rust_packages_data():
     rust_packages_data = binary.get_rust_packages_data(go_binary)
     expected = test_env.get_test_loc("binary-with-deps/cargo_dependencies-packages.json")
     check_json(expected, rust_packages_data, regen=REGEN_TEST_FIXTURES)
+
+
+def test_get_rust_packages_data_without_auditable_section():
+    # An executable not built with cargo-auditable has no ".dep-v0" section.
+    # The python interpreter running the tests is such an executable.
+    with mock.patch.object(binary, "is_executable_binary", return_value=True):
+        assert not binary.get_rust_packages_data(sys.executable)
 
 
 def test_can_parse_and_demangle_rust_binary_symbols_large():

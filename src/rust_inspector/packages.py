@@ -61,6 +61,9 @@ def collect_rust_packages_from_data(binary_data, package_only=False, **kwargs):
         },
     """
 
+    if not binary_data:
+        return
+
     packages_data = binary_data.get("packages")
     if not packages_data:
         return
